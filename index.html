@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: #fff;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+    button {
+      background-color: #fff;
+      color: #d6336c;
+      border: none;
+      padding: 15px 30px;
+      margin: 20px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    button:hover {
+      background-color: #ffe0ec;
+      transform: scale(1.1);
+    }
+    #message {
+      margin-top: 40px;
+      font-size: 1.5em;
+      color: #fff;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+    }
+    .love-note {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #fff;
+      font-style: italic;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 6s infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-600px) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you be my Valentine, Shraddha? 💖</h1>
+  <button onclick="sayYes()">Yes</button>
+  <button onclick="sayNo()">No</button>
+
+  <div id="message"></div>
+  <div class="love-note" id="loveNote"></div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    function sayYes() {
+      document.getElementById("message").innerHTML = 
+        "🎉 Congratulations Shraddha! You are Prasad’s Valentine 💕<br>Wishing you both all the best for your future together!";
+      document.getElementById("loveNote").innerHTML = 
+        "Every heartbeat of mine whispers your name, Shraddha. You are my today, my tomorrow, and my forever. Thank you for being the most beautiful part of my life.";
+      createHearts();
+    }
+    function sayNo() {
+      document.getElementById("message").innerHTML = 
+        "😂 Sorry Shraddha, but saying 'No' is not allowed! You’re stuck with Prasad forever—deal with it! 💘";
+      document.getElementById("loveNote").innerHTML = 
+        "Looks like destiny signed the paperwork already. So buckle up, Shraddha, because life with Prasad is a lifetime subscription full of love, laughter, and endless adventures!";
+      createHearts();
+    }
+
+    // Function to create floating hearts
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+      }
+    }
+  </script>
+</body>
+</html>
